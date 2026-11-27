@@ -1,0 +1,32 @@
+name: Pruebas del sistema concurrente
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Obtener proyecto
+        uses: actions/checkout@v6
+
+      - name: Configurar Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Compilar proyecto
+        run: |
+          mkdir -p out
+          javac -d out *.java
+
+      - name: Ejecutar pruebas
+        run: java -cp out PruebaVentaEntradas
+
+      - name: Ejecutar simulacion
+        run: java -cp out Main
